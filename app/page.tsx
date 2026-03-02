@@ -3,16 +3,11 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Particles from "@tsparticles/react";
-import { loadSlim } from "tsparticles-slim";
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 
 export default function Home() {
 
-  const particlesInit = useCallback(async (engine: any) => {
-    await loadSlim(engine);
-  }, []);
-
-  // Cursor glow effect (React-safe version)
+  // Cursor glow effect (safe for production)
   useEffect(() => {
     const glow = document.getElementById("cursor-glow");
 
@@ -32,7 +27,6 @@ export default function Home() {
       {/* PARTICLES BACKGROUND */}
       <Particles
         id="tsparticles"
-        init={particlesInit}
         options={{
           background: { color: "transparent" },
           fpsLimit: 60,
@@ -138,8 +132,8 @@ export default function Home() {
 
         <p className="text-slate-300 text-lg leading-relaxed">
           I am a 3rd-year Electrical Engineering student passionate about
-          Full Stack Development, Robotics, Artificial Intelligence, EV Design,
-          and IoT systems.
+          Full Stack Development, Robotics, Artificial Intelligence,
+          EV Design, and IoT systems.
         </p>
       </motion.section>
 
@@ -180,6 +174,7 @@ export default function Home() {
             <img
               src="/fake-news.png"
               className="rounded-xl mb-4 w-full h-56 object-cover"
+              alt="Fake News"
             />
             <h3 className="text-xl font-semibold mb-2">
               AI Fake News Detection
@@ -196,6 +191,7 @@ export default function Home() {
             <img
               src="/gesture-control.png"
               className="rounded-xl mb-4 w-full h-56 object-cover"
+              alt="Gesture Control"
             />
             <h3 className="text-xl font-semibold mb-2">
               AI Gesture Control using MATLAB
